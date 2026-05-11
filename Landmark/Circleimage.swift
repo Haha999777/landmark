@@ -7,8 +7,9 @@
 import SwiftUI
 
 struct Circleimage: View {
+    var image: Image
     var body: some View {
-        Image("turtlerock")
+        image
             .clipShape(Circle())
             .overlay {
                 Circle()
@@ -19,5 +20,5 @@ struct Circleimage: View {
 }
 
 #Preview {
-    Circleimage()
+    Circleimage(image: Image("turtlerock"))
 }

@@ -8,33 +8,11 @@
 import SwiftUI
 
 struct ContentView: View {
+    var viewModel: LandmarkViewModel
     var body: some View {
-        VStack{
-            MapView()
-                .frame(height: 300)
-            
-            Circleimage()
-                .offset(y: -130)
-                .padding(.bottom, -130)
-            
-            VStack(alignment: .leading) {
-                Text("Turtle Rock")
-                    .font(.title)
-                HStack {
-                    Text("Joshua Tree National Park")
-                        .font(.subheadline)
-                    Spacer()
-                    Text("California")
-                }
-                
-            }
-            .padding()
-            
-            Spacer()
-        }
+        LandmarkList(viewModel: viewModel)
     }
 }
-
 #Preview {
-    ContentView()
+    ContentView(viewModel: LandmarkViewModel())
 }
